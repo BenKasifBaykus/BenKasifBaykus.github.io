@@ -107,6 +107,32 @@ footer{border-top:1px solid var(--line);color:var(--muted);padding:22px;text-ali
 .video-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .video-actions .btn{font-size:12px;padding:7px 10px}
 #wow:disabled{opacity:.7;cursor:default}
+
+.settings-open{padding:9px 13px}
+#settings-dialog{color:var(--text);background:var(--panel);border:1px solid var(--line);border-radius:22px;width:min(480px,calc(100% - 28px));padding:24px}
+#settings-dialog::backdrop{background:#080d19aa}
+.settings-head,.setting-row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.settings-head h2{margin:0}
+.setting-row,.setting-field{padding:14px 0;border-bottom:1px solid var(--line)}
+.setting-field{display:grid;gap:8px}
+.setting-field small,.chat-intro,#chat-status,#settings-status{color:var(--muted)}
+.setting-row input{width:20px;height:20px;accent-color:var(--mint)}
+select,input[type="url"],textarea{font:inherit;color:var(--text);background:#10182b;border:1px solid var(--line);border-radius:10px;padding:9px;max-width:100%}
+.chat-log{display:grid;gap:10px;max-height:360px;overflow:auto;margin-bottom:16px}
+.chat-bubble{padding:11px 14px;border-radius:14px;white-space:pre-wrap;overflow-wrap:anywhere;background:#26354d}
+.chat-bubble.user{background:#20534f}
+.chat-form{display:grid;gap:9px}
+.chat-form textarea{resize:vertical;width:100%}
+#chat-status,#settings-status{font-size:13px;margin:8px 0}
+.video-player{position:relative;background:#080c15}
+.video-player:fullscreen{display:flex;align-items:center;justify-content:center;width:100%;height:100%}
+.video-player:fullscreen iframe{width:100%;height:100%;aspect-ratio:auto}
+.player-full{position:absolute;right:8px;bottom:8px;border:0;border-radius:8px;background:#10182be0;color:white;padding:6px 9px;font:inherit;font-size:12px;cursor:pointer}
+.motion-off body::before{animation:none;will-change:auto}
+.motion-off *{scroll-behavior:auto!important;transition-duration:0s!important;animation-duration:.01ms!important;animation-iteration-count:1!important}
+.font-large .panel,.font-large .hero p,.font-large .card p{font-size:1.12em}
+@media(max-width:650px){.bar .settings-open{font-size:13px;padding:7px 9px}.bar{column-gap:6px}}
+
 </style>
 <script>document.documentElement.classList.add('loading');setTimeout(function(){document.documentElement.classList.remove('loading')},1200);</script>
 </head>
@@ -140,7 +166,7 @@ footer{border-top:1px solid var(--line);color:var(--muted);padding:22px;text-ali
                         <path d="M11 13 A9 9 0 0 1 22 9" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/>
                     </g>
                 </svg> Kaşif Baykuş</a>
-<nav aria-label="Ana menü"><a href="#videolar">Videolar</a><a href="#baglantilar">Bağlantılar</a><a href="#kesif">Keşif</a><a href="#test">Kaşif Testi</a></nav>
+<nav aria-label="Ana menü"><a href="#videolar">Videolar</a><a href="#kasifai">KaşifAI</a><a href="#baglantilar">Bağlantılar</a><a href="#kesif">Keşif</a><a href="#test">Kaşif Testi</a></nav><button class="btn settings-open" id="open-settings" type="button">Ayarlar</button>
 <a class="btn youtube" href="https://www.youtube.com/@BenKaşifBaykuş?sub_confirmation=1" target="_blank" rel="noopener noreferrer">Abone Ol</a>
 </div></header>
 <main class="wrap" id="top"><noscript><p>Keşif ve test düğmelerini kullanmak için tarayıcıda JavaScript açık olmalı.</p></noscript>
@@ -218,6 +244,18 @@ footer{border-top:1px solid var(--line);color:var(--muted);padding:22px;text-ali
 <button class="btn primary" id="next-fact">Bilgiyi Yenile</button>
 <button class="btn" id="refresh-page">Sayfayı Yenile</button>
 <button class="btn" id="wow" aria-pressed="false">Vay Be! <span id="wow-count">0</span></button></div></section>
+
+<section id="kasifai"><p class="eyebrow">Yapay Zekâ</p><h2>KaşifAI</h2>
+<div class="panel chat-panel">
+<p class="chat-intro">KaşifAI ile keşifler ve merak ettiklerin hakkında sohbet et.</p>
+<div id="chat-log" class="chat-log" role="log" aria-live="polite" aria-label="Sohbet mesajları"></div>
+<form id="chat-form" class="chat-form">
+<label for="chat-input">Mesajın</label>
+<textarea id="chat-input" rows="3" maxlength="2000" placeholder="KaşifAI’ya bir soru sor…" required></textarea>
+<div class="actions"><button class="btn primary" id="chat-send" type="submit">Gönder</button>
+<button class="btn" id="chat-clear" type="button">Sohbeti Temizle</button></div>
+<p id="chat-status" role="status"></p>
+</form></div></section>
 <section id="test"><p class="eyebrow">Mini Oyun</p><h2>Kaşif Testi</h2>
 <div class="panel"><div id="quiz-meta">Soru 1 / 5 · Puan: 0</div><div class="progress"><span id="progress" style="width:20%"></span></div>
 <p id="quiz-q">Baykuşlar kafalarını tam 360 derece döndürebilirler.</p>
@@ -225,6 +263,17 @@ footer{border-top:1px solid var(--line);color:var(--muted);padding:22px;text-ali
 <p id="feedback" aria-live="polite" hidden></p><button class="btn primary" id="quiz-next" hidden>Sonraki Soru</button>
 </div></section>
 </main>
+<dialog id="settings-dialog" aria-labelledby="settings-title">
+<div class="settings-head"><h2 id="settings-title">Ayarlar</h2><button class="btn" id="close-settings" type="button">Kapat</button></div>
+<div class="setting-row"><label for="motion">Arka plan animasyonu</label><input type="checkbox" id="motion" checked></div>
+<div class="setting-row"><label for="auto-full">Videoya tıklayınca tam ekran</label><input type="checkbox" id="auto-full" checked></div>
+<div class="setting-row"><label for="font-size">Yazı boyutu</label><select id="font-size"><option value="normal">Normal</option><option value="large">Büyük</option></select></div>
+<div class="setting-field"><label for="chat-endpoint">KaşifAI servis adresi</label>
+<input id="chat-endpoint" type="url" placeholder="https://…">
+<small>Gemini ile çalışan sohbet servisinin adresi.</small></div>
+<p id="settings-status" role="status"></p>
+<div class="actions"><button class="btn primary" id="save-settings" type="button">Kaydet</button><button class="btn" id="reset-settings" type="button">Varsayılana Dön</button></div>
+</dialog>
 <footer>© <span class="brand-yellow">Kaşif Baykuş</span> · <span class="brand-yellow">@BenKaşifBaykuş</span></footer>
 <script>
 (function(){
@@ -322,7 +371,12 @@ function renderVideos(videos){
    const frame=document.createElement('iframe');
    frame.src='https://www.youtube-nocookie.com/embed/'+video.id+'?autoplay=1';
    frame.title=video.title;frame.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';
-   frame.allowFullscreen=true;frame.className='video-frame';play.replaceWith(frame);
+   frame.allowFullscreen=true;frame.className='video-frame';
+   const player=document.createElement('div');player.className='video-player';
+   const full=document.createElement('button');full.type='button';full.className='player-full';full.textContent='⛶ Tam Ekran';
+   full.addEventListener('click',()=>openFullscreen(player));
+   player.append(frame,full);play.replaceWith(player);
+   if(window.kasifPrefs?.autoFull!==false)openFullscreen(player);
   });
   card.appendChild(play);
   const info=document.createElement('div');info.className='video-info';
@@ -359,6 +413,65 @@ renderVideos(featuredVideos);videoStatus.textContent='';
 videoRetry.addEventListener('click',loadVideos);
 loadVideos();
 setInterval(()=>{if(!document.hidden)loadVideos()},300000);
+</script>
+<script>
+function openFullscreen(el){
+ const request=el.requestFullscreen||el.webkitRequestFullscreen;
+ if(request){try{const result=request.call(el);if(result?.catch)result.catch(()=>{});}catch{}}
+}
+(function(){
+ const id=x=>document.getElementById(x);
+ const defaults={motion:true,autoFull:true,font:'normal',endpoint:''};
+ let prefs={...defaults};
+ try{prefs={...defaults,...JSON.parse(localStorage.getItem('kasif-prefs')||'{}')}}catch{}
+ function apply(){
+  document.documentElement.classList.toggle('motion-off',!prefs.motion);
+  document.documentElement.classList.toggle('font-large',prefs.font==='large');
+  window.kasifPrefs=prefs;
+ }
+ function save(){try{localStorage.setItem('kasif-prefs',JSON.stringify(prefs))}catch{}apply()}
+ apply();
+ const dialog=id('settings-dialog');
+ function fill(){
+  id('motion').checked=!!prefs.motion;id('auto-full').checked=!!prefs.autoFull;
+  id('font-size').value=prefs.font;id('chat-endpoint').value=prefs.endpoint||'';
+ }
+ id('open-settings').addEventListener('click',()=>{fill();id('settings-status').textContent='';dialog.showModal()});
+ id('close-settings').addEventListener('click',()=>dialog.close());
+ id('save-settings').addEventListener('click',()=>{
+  const endpoint=id('chat-endpoint').value.trim();
+  if(endpoint&&!id('chat-endpoint').reportValidity())return;
+  prefs={motion:id('motion').checked,autoFull:id('auto-full').checked,font:id('font-size').value,endpoint};
+  save();dialog.close();
+ });
+ id('reset-settings').addEventListener('click',()=>{prefs={...defaults};save();fill();id('settings-status').textContent='Varsayılan ayarlar uygulandı.'});
+ let messages=[],busy=false;
+ function bubble(role,text){
+  const el=document.createElement('div');el.className='chat-bubble '+role;
+  el.textContent=(role==='user'?'Sen':'KaşifAI')+' · '+text;
+  id('chat-log').appendChild(el);id('chat-log').scrollTop=id('chat-log').scrollHeight;
+ }
+ id('chat-clear').addEventListener('click',()=>{
+  if(busy)return;messages=[];id('chat-log').replaceChildren();id('chat-status').textContent='Sohbet temizlendi.';
+ });
+ id('chat-form').addEventListener('submit',async e=>{
+  e.preventDefault();if(busy)return;
+  const input=id('chat-input'),text=input.value.trim();if(!text)return;
+  if(!prefs.endpoint){id('chat-status').textContent='KaşifAI henüz bağlı değil. Ayarlar bölümüne Gemini sohbet servisinin adresini gir.';return}
+  busy=true;id('chat-send').disabled=true;id('chat-clear').disabled=true;id('chat-status').textContent='KaşifAI yanıtlıyor…';
+  const next=[...messages,{role:'user',text}];
+  try{
+   const response=await fetch(prefs.endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:next}),signal:AbortSignal.timeout(45000)});
+   if(!response.ok)throw Error('Servis yanıt vermedi.');
+   const data=await response.json();
+   if(typeof data.reply!=='string'||!data.reply.trim())throw Error('Servis yanıtı okunamadı.');
+   messages=[...next,{role:'assistant',text:data.reply}];
+   bubble('user',text);bubble('assistant',data.reply);input.value='';id('chat-status').textContent='';
+  }catch{
+   id('chat-status').textContent='Sohbet servisine ulaşılamadı. Mesajın kutuda duruyor, tekrar deneyebilirsin.';
+  }finally{busy=false;id('chat-send').disabled=false;id('chat-clear').disabled=false}
+ });
+})();
 </script>
 </body>
 </html>
