@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#10182b">
+<title>Kaşif Baykuş | Keşif Dünyası</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--bg:#10182b;--panel:#19243a;--line:#33435b;--text:#f4f7ff;--muted:#b6c4d9;--gold:#ffd166;--mint:#5eead4}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.55;min-height:100vh;isolation:isolate}
+body::before,body::after{content:"";position:fixed;pointer-events:none;z-index:-1}
+body::before{inset:-5%;background:radial-gradient(ellipse at 15% 18%,#165e665e,transparent 48%),radial-gradient(ellipse at 90% 75%,#633aa85e,transparent 45%);animation:drift 28s ease-in-out infinite alternate;will-change:transform}
+body::after{inset:0;background-image:radial-gradient(1.5px 1.5px at 24px 36px,#ffda8299 55%,transparent 100%),radial-gradient(1px 1px at 96px 84px,#dbeafe99 55%,transparent 100%),radial-gradient(1.5px 1.5px at 150px 42px,#5eead499 55%,transparent 100%);background-size:240px 180px}
+@keyframes drift{from{transform:translate3d(-1%,-1%,0)}to{transform:translate3d(1%,1%,0)}}
+
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer;color:inherit}
+a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+.wrap{width:min(1080px,calc(100% - 40px));margin:auto}
+header{position:sticky;top:0;z-index:5;background:#10182bef;border-bottom:1px solid var(--line);backdrop-filter:none}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:72px}
+.brand{color:var(--gold);display:flex;align-items:center;gap:10px;font-size:20px;font-weight:800;letter-spacing:-.04em}
+.brand svg{width:40px;height:40px}
+nav{display:flex;gap:20px;font-size:14px;font-weight:650;color:var(--muted)}
+nav a:hover{color:var(--gold)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 18px;border-radius:13px;border:1px solid var(--line);background:var(--panel);font-weight:700;font-size:15px}
+.btn:hover{border-color:var(--mint)}
+.primary{background:var(--gold);color:#172033;border-color:var(--gold)}
+.youtube{background:#c91c30;color:white;border-color:#df3449}
+.hero{margin:28px 0 38px;display:grid;grid-template-columns:1.4fr .8fr;align-items:center;gap:24px;padding:clamp(24px,5vw,58px);border-radius:28px;border:1px solid #40536b;background:radial-gradient(ellipse at 85% 15%,#31586a,transparent 55%),linear-gradient(135deg,#1b2c44,#172138);box-shadow:0 20px 55px #050a173d;overflow:hidden}
+.eyebrow{font-size:12px;letter-spacing:.14em;font-weight:800;text-transform:uppercase;color:var(--mint);margin:0 0 8px}
+h1,h2,h3,p{margin-top:0}
+h1{font-size:clamp(42px,7vw,76px);letter-spacing:-.065em;line-height:1.02;margin-bottom:16px}
+h1 span{color:var(--gold)}
+.hero p:not(.eyebrow){color:var(--muted);max-width:530px}
+.actions,.filters{display:flex;flex-wrap:wrap;gap:10px}
+.mascot{position:relative;display:grid;place-items:center;aspect-ratio:1;max-width:270px;width:100%;margin:auto}
+.mascot::before{content:"";position:absolute;inset:0;border:1px dashed #5eead477;border-radius:50%;animation:none}
+.mascot svg{width:84%;height:auto;filter:none}
+@keyframes orbit{to{transform:rotate(360deg)}}
+section{scroll-margin-top:90px}
+section:not(.hero){margin-bottom:40px}
+h2{font-size:clamp(26px,4vw,36px);letter-spacing:-.045em;line-height:1.15;margin-bottom:16px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.card,.panel{background:linear-gradient(140deg,#202d44,#172238);border:1px solid var(--line);border-radius:20px}
+.card{display:flex;align-items:center;gap:12px;padding:16px;min-width:0}
+.card h3{font-size:17px;margin:0}
+.card p{font-size:12px;color:var(--muted);margin:0;overflow-wrap:anywhere}
+.logo{width:50px;height:50px;flex:0 0 50px;display:grid;place-items:center;position:relative;border:1px solid #42536b;border-radius:15px;background:linear-gradient(145deg,#293b54,#111b2d)}
+.logo svg{width:29px;height:29px}
+.off{border-style:dashed;background:#182238}
+.off .logo svg{opacity:.75}
+.off .logo::after{content:"";width:39px;height:4px;border-radius:8px;background:#fb7185;box-shadow:0 0 0 2px #1a263c;position:absolute;transform:rotate(-45deg)}
+.badge{margin-left:auto;color:#fda4af;font-size:11px;font-weight:750;border:1px solid #85475a;border-radius:999px;padding:3px 8px;background:#592a3a55;white-space:nowrap}
+.email{grid-column:span 2}
+a.card:hover{border-color:var(--mint)}
+.panel{padding:clamp(20px,4vw,34px)}
+.filters{margin-bottom:16px}
+.filter[aria-pressed="true"]{background:var(--gold);color:#172033;border-color:var(--gold)}
+.fact{font-size:clamp(18px,2.5vw,23px);font-weight:600;min-height:72px;margin:16px 0 22px}
+.tag{display:inline-block;color:var(--mint);font-size:12px;font-weight:800;border:1px solid #34736c;border-radius:8px;padding:4px 10px}
+.progress{height:8px;background:#10182b;border-radius:8px;overflow:hidden;margin:10px 0 18px}
+.progress span{display:block;height:100%;background:var(--mint);transition:width .2s}
+#quiz-q{font-size:21px;font-weight:700}
+#feedback{margin:14px 0;color:var(--mint)}
+[hidden]{display:none!important}
+footer{border-top:1px solid var(--line);color:var(--muted);padding:22px;text-align:center;font-size:13px}
+#loader{display:none;position:fixed;inset:0;z-index:20;background:#10182b;place-items:center;text-align:center}
+.loading #loader{display:grid}
+.spinner{width:42px;height:42px;border:3px solid #33435b;border-top-color:var(--gold);border-radius:50%;margin:0 auto 14px;animation:orbit 1s linear infinite}
+@media(max-width:850px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}nav{gap:12px}.badge{font-size:10px}}
+@media(max-width:650px){.wrap{width:calc(100% - 28px)}nav{display:none}.bar{min-height:62px}.brand{font-size:17px}.hero{grid-template-columns:1fr;text-align:center;margin-top:16px;gap:12px}.mascot{grid-row:1;max-width:140px}.actions{justify-content:center}.grid{grid-template-columns:1fr}.email{grid-column:auto}.bar .btn{padding:8px 12px;font-size:13px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
+.brand-yellow{color:var(--gold)!important}
+.video-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.video-card{display:block;overflow:hidden;border:1px solid var(--line);border-radius:18px;background:linear-gradient(145deg,#202d44,#172238);transition:transform .2s,border-color .2s}
+.video-card:hover{transform:translateY(-3px);border-color:var(--mint)}
+.video-card img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#202d44}
+.video-info{padding:16px}
+.video-info h3{font-size:17px;line-height:1.35;margin:0;overflow-wrap:anywhere}
+.video-info p{font-size:14px;color:var(--muted);margin:9px 0 0;white-space:pre-line;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.video-status{color:var(--muted);margin:0 0 12px}
+@media(max-width:850px){.video-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:550px){.video-grid{grid-template-columns:1fr}}
+
+
+.channel-link{margin-top:14px}
+.skip-link{position:absolute;left:12px;top:-80px;z-index:30;background:var(--gold);color:#10182b;padding:10px 15px;border-radius:10px;font-weight:700}
+.skip-link:focus{top:10px}
+@media(max-width:650px){
+ .bar{flex-wrap:wrap;gap:0 10px;padding-top:8px}
+ .bar nav{display:flex;order:3;width:100%;overflow-x:auto;white-space:nowrap;gap:18px;padding:10px 0;scrollbar-width:thin}
+ section{scroll-margin-top:125px}
+ .brand svg{width:34px;height:34px}
+}
+@media(prefers-reduced-motion:reduce){body::before{animation:none;will-change:auto}}
+
+#loader{pointer-events:none}
+
+.video-play{display:block;position:relative;width:100%;padding:0;border:0;background:#172238;cursor:pointer}
+.video-play img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.play-icon{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:#c91c30;color:white;font-size:20px}
+.video-frame{display:block;width:100%;aspect-ratio:16/9;border:0}
+.video-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.video-actions .btn{font-size:12px;padding:7px 10px}
+#wow:disabled{opacity:.7;cursor:default}
+</style>
+<script>document.documentElement.classList.add('loading');setTimeout(function(){document.documentElement.classList.remove('loading')},1200);</script>
+</head>
+<body>
+<div id="loader" role="status"><div><div class="spinner"></div>Keşif dünyası yükleniyor…</div></div>
+<a class="skip-link" href="#top">İçeriğe geç</a>
+<header><div class="wrap bar">
+<a class="brand" href="#top"><svg viewBox="0 0 200 200" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="100" cy="100" r="96" fill="#131c31" stroke="#facc15" stroke-width="4"/>
+                    <circle cx="100" cy="100" r="76" fill="none" stroke="#1e293b" stroke-width="2"/>
+                    <ellipse cx="100" cy="164" rx="44" ry="40" fill="#c6803d" stroke="#1e293b" stroke-width="3.5"/>
+                    <ellipse cx="100" cy="168" rx="26" ry="28" fill="#fef3c7"/>
+                    <path d="M52 96 C52 62, 148 62, 148 96 C148 130, 128 144, 100 144 C72 144, 52 130, 52 96 Z" fill="#d48c46" stroke="#1e293b" stroke-width="3.5"/>
+                    <path d="M56 78 L48 54 L74 66 Z" fill="#c6803d" stroke="#1e293b" stroke-width="3.5" stroke-linejoin="round"/>
+                    <path d="M144 78 L152 54 L126 66 Z" fill="#c6803d" stroke="#1e293b" stroke-width="3.5" stroke-linejoin="round"/>
+                    <path d="M100 88 C88 76, 62 80, 62 104 C62 126, 80 136, 100 136 C120 136, 138 126, 138 104 C138 80, 112 76, 100 88 Z" fill="#fffbeb"/>
+                    <circle cx="81" cy="104" r="14" fill="#ffffff" stroke="#1e293b" stroke-width="3"/>
+                    <circle cx="119" cy="104" r="14" fill="#ffffff" stroke="#1e293b" stroke-width="3"/>
+                    <circle cx="82" cy="104" r="8" fill="#0f172a"/>
+                    <circle cx="118" cy="104" r="8" fill="#0f172a"/>
+                    <circle cx="79" cy="100" r="3" fill="#ffffff"/>
+                    <circle cx="115" cy="100" r="3" fill="#ffffff"/>
+                    <path d="M100 112 L92 122 C96 128, 104 128, 108 122 Z" fill="#facc15" stroke="#1e293b" stroke-width="2.5" stroke-linejoin="round"/>
+                    <path d="M70 64 C72 42, 128 42, 130 64 Z" fill="#d6b07c" stroke="#1e293b" stroke-width="3"/>
+                    <ellipse cx="100" cy="66" rx="36" ry="7.5" fill="#c2955e" stroke="#1e293b" stroke-width="3"/>
+                    <path d="M66 138 Q100 152 134 138 L137 149 Q100 164 63 149 Z" fill="#14b8a6" stroke="#1e293b" stroke-width="3" stroke-linejoin="round"/>
+                    <path d="M114 147 L127 145 L130 174 L116 176 Z" fill="#0d9488" stroke="#1e293b" stroke-width="3" stroke-linejoin="round"/>
+                    <g transform="translate(22, 86) rotate(-14)">
+                        <rect x="15" y="34" width="8" height="24" rx="4" fill="#78350f" stroke="#1e293b" stroke-width="2.5"/>
+                        <circle cx="19" cy="19" r="16" fill="#bae6fd" fill-opacity="0.45" stroke="#475569" stroke-width="4"/>
+                        <path d="M11 13 A9 9 0 0 1 22 9" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/>
+                    </g>
+                </svg> Kaşif Baykuş</a>
+<nav aria-label="Ana menü"><a href="#videolar">Videolar</a><a href="#baglantilar">Bağlantılar</a><a href="#kesif">Keşif</a><a href="#test">Kaşif Testi</a></nav>
+<a class="btn youtube" href="https://www.youtube.com/@BenKaşifBaykuş?sub_confirmation=1" target="_blank" rel="noopener noreferrer">Abone Ol</a>
+</div></header>
+<main class="wrap" id="top"><noscript><p>Keşif ve test düğmelerini kullanmak için tarayıcıda JavaScript açık olmalı.</p></noscript>
+<section class="hero">
+<div><p class="eyebrow brand-yellow">@BenKaşifBaykuş</p><h1><span>Kaşif Baykuş</span></h1>
+<p>Dünyanın ilginç bilgilerini, şaşırtıcı gerçeklerini ve gizemlerini birlikte keşfedelim.</p>
+<div class="actions"><a class="btn primary" href="#kesif">Keşfe Başla</a><a class="btn" href="#test">Kaşif Testi</a></div></div>
+<div class="mascot" aria-hidden="true"><svg viewBox="0 0 200 200" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="100" cy="100" r="96" fill="#131c31" stroke="#facc15" stroke-width="4"/>
+                    <circle cx="100" cy="100" r="76" fill="none" stroke="#1e293b" stroke-width="2"/>
+                    <ellipse cx="100" cy="164" rx="44" ry="40" fill="#c6803d" stroke="#1e293b" stroke-width="3.5"/>
+                    <ellipse cx="100" cy="168" rx="26" ry="28" fill="#fef3c7"/>
+                    <path d="M52 96 C52 62, 148 62, 148 96 C148 130, 128 144, 100 144 C72 144, 52 130, 52 96 Z" fill="#d48c46" stroke="#1e293b" stroke-width="3.5"/>
+                    <path d="M56 78 L48 54 L74 66 Z" fill="#c6803d" stroke="#1e293b" stroke-width="3.5" stroke-linejoin="round"/>
+                    <path d="M144 78 L152 54 L126 66 Z" fill="#c6803d" stroke="#1e293b" stroke-width="3.5" stroke-linejoin="round"/>
+                    <path d="M100 88 C88 76, 62 80, 62 104 C62 126, 80 136, 100 136 C120 136, 138 126, 138 104 C138 80, 112 76, 100 88 Z" fill="#fffbeb"/>
+                    <circle cx="81" cy="104" r="14" fill="#ffffff" stroke="#1e293b" stroke-width="3"/>
+                    <circle cx="119" cy="104" r="14" fill="#ffffff" stroke="#1e293b" stroke-width="3"/>
+                    <circle cx="82" cy="104" r="8" fill="#0f172a"/>
+                    <circle cx="118" cy="104" r="8" fill="#0f172a"/>
+                    <circle cx="79" cy="100" r="3" fill="#ffffff"/>
+                    <circle cx="115" cy="100" r="3" fill="#ffffff"/>
+                    <path d="M100 112 L92 122 C96 128, 104 128, 108 122 Z" fill="#facc15" stroke="#1e293b" stroke-width="2.5" stroke-linejoin="round"/>
+                    <path d="M70 64 C72 42, 128 42, 130 64 Z" fill="#d6b07c" stroke="#1e293b" stroke-width="3"/>
+                    <ellipse cx="100" cy="66" rx="36" ry="7.5" fill="#c2955e" stroke="#1e293b" stroke-width="3"/>
+                    <path d="M66 138 Q100 152 134 138 L137 149 Q100 164 63 149 Z" fill="#14b8a6" stroke="#1e293b" stroke-width="3" stroke-linejoin="round"/>
+                    <path d="M114 147 L127 145 L130 174 L116 176 Z" fill="#0d9488" stroke="#1e293b" stroke-width="3" stroke-linejoin="round"/>
+                    <g transform="translate(22, 86) rotate(-14)">
+                        <rect x="15" y="34" width="8" height="24" rx="4" fill="#78350f" stroke="#1e293b" stroke-width="2.5"/>
+                        <circle cx="19" cy="19" r="16" fill="#bae6fd" fill-opacity="0.45" stroke="#475569" stroke-width="4"/>
+                        <path d="M11 13 A9 9 0 0 1 22 9" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/>
+                    </g>
+                </svg></div>
+</section>
+<section id="videolar"><p class="eyebrow">YouTube Kanalı</p><h2>Videolarım</h2>
+<p class="video-status" id="video-status" role="status">Videolar yükleniyor…</p>
+<div class="video-grid" id="video-grid"></div>
+<a class="btn channel-link" href="https://www.youtube.com/@BenKaşifBaykuş/videos" target="_blank" rel="noopener noreferrer">Tüm videoları YouTube’da gör ↗</a>
+<button class="btn" id="video-retry" hidden>Yeniden Dene</button>
+</section>
+<section id="baglantilar"><p class="eyebrow">Resmi Hesaplar</p><h2>Bağlantılarım</h2>
+<div class="grid">
+<a class="card" href="https://www.youtube.com/@BenKaşifBaykuş" target="_blank" rel="noopener noreferrer"><span class="logo"><svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814z" fill="#FF0000"/>
+                    <path d="M9.545 15.568V8.432L15.818 12l-6.273 3.568z" fill="#FFFFFF"/>
+                </svg></span><div><h3>YouTube</h3><p>@BenKaşifBaykuş</p></div></a>
+<div class="card off"><span class="logo" aria-hidden="true"><svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M16.6 5.82A4.28 4.28 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 0 1-2.59 2.5 2.59 2.59 0 0 1-2.59-2.59 2.59 2.59 0 0 1 2.59-2.59c.27 0 .53.04.77.12V9.67a5.7 5.7 0 0 0-.77-.05A5.71 5.71 0 0 0 4.15 15.33a5.71 5.71 0 0 0 5.71 5.71 5.71 5.71 0 0 0 5.71-5.71V9.02a7.35 7.35 0 0 0 4.28 1.37V7.31a4.28 4.28 0 0 1-3.25-1.49z" fill="#25F4EE" transform="translate(-0.8, -0.6)"/>
+                    <path d="M16.6 5.82A4.28 4.28 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 0 1-2.59 2.5 2.59 2.59 0 0 1-2.59-2.59 2.59 2.59 0 0 1 2.59-2.59c.27 0 .53.04.77.12V9.67a5.7 5.7 0 0 0-.77-.05A5.71 5.71 0 0 0 4.15 15.33a5.71 5.71 0 0 0 5.71 5.71 5.71 5.71 0 0 0 5.71-5.71V9.02a7.35 7.35 0 0 0 4.28 1.37V7.31a4.28 4.28 0 0 1-3.25-1.49z" fill="#FE2C55" transform="translate(0.8, 0.6)"/>
+                    <path d="M16.6 5.82A4.28 4.28 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 0 1-2.59 2.5 2.59 2.59 0 0 1-2.59-2.59 2.59 2.59 0 0 1 2.59-2.59c.27 0 .53.04.77.12V9.67a5.7 5.7 0 0 0-.77-.05A5.71 5.71 0 0 0 4.15 15.33a5.71 5.71 0 0 0 5.71 5.71 5.71 5.71 0 0 0 5.71-5.71V9.02a7.35 7.35 0 0 0 4.28 1.37V7.31a4.28 4.28 0 0 1-3.25-1.49z" fill="#FFFFFF"/>
+                </svg></span><div><h3>TikTok</h3><p>Henüz kullanılamıyor</p></div><span class="badge">Engelli</span></div>
+<div class="card off"><span class="logo" aria-hidden="true"><svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="igGrad" x1="2" y1="22" x2="22" y2="2" gradientUnits="userSpaceOnUse">
+                            <stop offset="0%" stop-color="#FD5949"/>
+                            <stop offset="45%" stop-color="#D6249F"/>
+                            <stop offset="100%" stop-color="#285AEB"/>
+                        </linearGradient>
+                    </defs>
+                    <rect x="2" y="2" width="20" height="20" rx="5.5" fill="url(#igGrad)"/>
+                    <circle cx="12" cy="12" r="4.2" stroke="#FFFFFF" stroke-width="1.9"/>
+                    <circle cx="17.4" cy="6.6" r="1.2" fill="#FFFFFF"/>
+                </svg></span><div><h3>Instagram</h3><p>Henüz kullanılamıyor</p></div><span class="badge">Engelli</span></div>
+<div class="card off"><span class="logo" aria-hidden="true"><svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z" fill="#5865F2"/>
+                </svg></span><div><h3>Discord</h3><p>Henüz kullanılamıyor</p></div><span class="badge">Engelli</span></div>
+<a class="card email" href="mailto:bilekleringucu@gmail.com"><span class="logo"><svg class="w-6 h-6 text-[#facc15]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="2" y="4" width="20" height="16" rx="2"/>
+                    <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+                </svg></span><div><h3>İletişim &amp; İş Birliği</h3><p>bilekleringucu@gmail.com</p></div></a>
+</div></section>
+<section id="kesif"><p class="eyebrow">Rastgele Bilgi</p><h2>Keşif Makinesi</h2>
+<div class="panel"><div class="filters" id="filters" aria-label="Bilgi kategorisi"><button type="button" class="btn filter" data-category="Tümü" aria-pressed="true">Tümü</button><button type="button" class="btn filter" data-category="Uzay" aria-pressed="false">Uzay</button><button type="button" class="btn filter" data-category="Doğa" aria-pressed="false">Doğa</button><button type="button" class="btn filter" data-category="Bilim" aria-pressed="false">Bilim</button><button type="button" class="btn filter" data-category="Tarih" aria-pressed="false">Tarih</button></div>
+<span class="tag" id="fact-cat">Uzay</span><p class="fact" id="fact-text" aria-live="polite">Venüs kendi ekseni etrafındaki dönüşünü, Güneş etrafındaki turundan daha uzun sürede tamamlar.</p>
+<button class="btn primary" id="next-fact">Bilgiyi Yenile</button>
+<button class="btn" id="refresh-page">Sayfayı Yenile</button>
+<button class="btn" id="wow" aria-pressed="false">Vay Be! <span id="wow-count">0</span></button></div></section>
+<section id="test"><p class="eyebrow">Mini Oyun</p><h2>Kaşif Testi</h2>
+<div class="panel"><div id="quiz-meta">Soru 1 / 5 · Puan: 0</div><div class="progress"><span id="progress" style="width:20%"></span></div>
+<p id="quiz-q">Baykuşlar kafalarını tam 360 derece döndürebilirler.</p>
+<div class="actions" id="choices"><button class="btn" data-answer="true">Doğru</button><button class="btn" data-answer="false">Yanlış</button></div>
+<p id="feedback" aria-live="polite" hidden></p><button class="btn primary" id="quiz-next" hidden>Sonraki Soru</button>
+</div></section>
+</main>
+<footer>© <span class="brand-yellow">Kaşif Baykuş</span> · <span class="brand-yellow">@BenKaşifBaykuş</span></footer>
+<script>
+(function(){
+const facts=[{"cat":"Uzay","icon":"rocket","text":"Venüs gezegeninde bir gün, bir yıldan daha uzundur; kendi ekseni etrafında 243 günde, Güneş etrafında 225 günde döner."},{"cat":"Uzay","icon":"rocket","text":"Uzayda tamamen sessizlik vardır; çünkü ses dalgalarının yayılabilmesi için hava gibi bir ortama ihtiyacı vardır."},{"cat":"Uzay","icon":"rocket","text":"Bir nötron yıldızından alınan sadece bir çay kaşığı madde, Dünya'da yaklaşık 1 milyar ton ağırlığındadır."},{"cat":"Uzay","icon":"rocket","text":"Ay'da rüzgar ve yağmur olmadığı için astronotların ayak izleri milyonlarca yıl boyunca silinmeden kalabilir."},{"cat":"Uzay","icon":"rocket","text":"Jüpiter o kadar büyüktür ki, Güneş Sistemi'ndeki diğer tüm gezegenlerin toplam kütlesinin iki katından fazladır."},{"cat":"Doğa","icon":"leaf","text":"Ahtapotların 3 kalbi, 9 beyni ve bakır bazlı olduğu için mavi renkte kanı vardır."},{"cat":"Doğa","icon":"leaf","text":"Baykuşlar gözlerini yuvalarında hareket ettiremezler; bunun yerine boyunlarını 270 dereceye kadar döndürebilirler."},{"cat":"Doğa","icon":"leaf","text":"Doğal bal, düşük nemi ve asidik yapısı sayesinde uygun koşullarda saklandığında binlerce yıl bozulmadan kalabilir."},{"cat":"Doğa","icon":"leaf","text":"Su samurları uyurken akıntıya kapılıp birbirlerinden ayrılmamak için el ele tutuşarak uyurlar."},{"cat":"Doğa","icon":"leaf","text":"Botanik sınıflandırmaya göre muzlar gerçek birer üzümsü meyve (berry) iken, çilekler bu sınıfa girmez."},{"cat":"Bilim","icon":"atom","text":"İnsan beyni uyanıkken küçük bir LED ampulü yakmaya yetecek kadar, yaklaşık 20 watt elektrik üretir."},{"cat":"Bilim","icon":"atom","text":"Sıcak su, belirli koşullar altında soğuk sudan daha hızlı donabilir. Bilimde buna \"Mpemba Etkisi\" denir."},{"cat":"Bilim","icon":"atom","text":"İnsan vücudundaki tüm kan damarları uç uca eklenseydi, Dünya'nın çevresini yaklaşık 2,5 kez dolaşabilirdi."},{"cat":"Bilim","icon":"atom","text":"Eyfel Kulesi, yaz aylarında metallerin ısınarak genleşmesi nedeniyle kış aylarına göre yaklaşık 15 cm daha uzun olur."},{"cat":"Bilim","icon":"atom","text":"Ortalama bir kümülüs bulutu pamuk gibi hafif görünse de yaklaşık 500 ton su damlacığı taşır."},{"cat":"Tarih","icon":"scroll","text":"Kleopatra, Mısır Piramitleri'nin inşasından çok, Ay'a ilk insanın ayak bastığı 1969 yılına tarihsel olarak daha yakındır."},{"cat":"Tarih","icon":"scroll","text":"Oxford Üniversitesi, Aztek İmparatorluğu'nun kuruluşundan yaklaşık 300 yıl daha eskidir."},{"cat":"Tarih","icon":"scroll","text":"Tarihteki en kısa savaş 1896'da İngiltere ile Zanzibar arasında yaşanmış ve sadece 38 dakika sürmüştür."},{"cat":"Tarih","icon":"scroll","text":"Antik Roma'da insanlar dişlerini temizlemek için ezilmiş yumurta kabuğu ve deniz kabuğu tozu kullanırlardı."},{"cat":"Tarih","icon":"scroll","text":"İlk bilgisayar faresi 1964 yılında Douglas Engelbart tarafından tamamen ahşaptan yapılmıştır."}];
+const quiz=[{"q":"Baykuşlar kafalarını tam 360 derece döndürebilirler.","answer":false,"exp":"Yanlış. Baykuşlar boyunlarını 360 değil, en fazla 270 derece döndürebilirler."},{"q":"Ahtapotların 3 kalbi ve mavi kanı vardır.","answer":true,"exp":"Doğru. İki kalp solungaçlara, üçüncü kalp ise tüm vücuda bakır bazlı mavi kanı pompalar."},{"q":"Venüs gezegeninde bir gün, bir yıldan daha uzundur.","answer":true,"exp":"Doğru. Venüs kendi ekseni etrafında o kadar yavaş döner ki Güneş etrafındaki turunu daha çabuk tamamlar."},{"q":"Çin Seddi uzaydan çıplak gözle kolayca görülebilir.","answer":false,"exp":"Yanlış. Çin Seddi çok ince olduğu için alçak Dünya yörüngesinden çıplak gözle seçilemez."},{"q":"Doğal bal, uygun koşullarda saklandığında asla bozulmaz.","answer":true,"exp":"Doğru. Düşük nem oranı ve asidik yapısı sayesinde bakteriler balın içinde yaşayamaz."}];
+const byId=id=>document.getElementById(id);
+function readSaved(key,fallback){
+ try{const value=localStorage.getItem(key);return value===null?fallback:JSON.parse(value)}catch{return fallback}
+}
+function saveValue(key,value){try{localStorage.setItem(key,JSON.stringify(value))}catch{}}
+let category='Tümü',last=readSaved('kasif-last-fact',-1),current=-1;
+let liked=readSaved('kasif-liked-facts',[]);
+if(!Array.isArray(liked))liked=[];
+let qi=0,score=0,answered=false;
+const filters=byId('filters');
+function updateWow(){
+ const done=liked.includes(current);
+ byId('wow-count').textContent=done?'1':'0';
+ byId('wow').disabled=done;
+ byId('wow').setAttribute('aria-pressed',String(done));
+}
+function showFact(){
+ const pool=facts.map((f,i)=>({f,i})).filter(x=>category==='Tümü'||x.f.cat===category);
+ const choices=pool.filter(x=>x.i!==last);
+ const options=choices.length?choices:pool;
+ const pick=options[Math.floor(Math.random()*options.length)];
+ last=pick.i;current=pick.i;saveValue('kasif-last-fact',last);
+ byId('fact-cat').textContent=pick.f.cat;byId('fact-text').textContent=pick.f.text;
+ updateWow();
+}
+for(const b of filters.querySelectorAll('[data-category]')){
+ b.addEventListener('click',()=>{
+  category=b.dataset.category;
+  for(const el of filters.children)el.setAttribute('aria-pressed',String(el===b));
+  showFact();
+ });
+}
+byId('next-fact').addEventListener('click',showFact);
+byId('wow').addEventListener('click',()=>{
+ if(current<0||liked.includes(current))return;
+ liked.push(current);saveValue('kasif-liked-facts',liked);updateWow();
+});
+byId('refresh-page').addEventListener('click',()=>location.reload());
+function loadQuestion(){
+ answered=false;byId('quiz-meta').textContent='Soru '+(qi+1)+' / '+quiz.length+' · Puan: '+score;
+ byId('progress').style.width=((qi+1)/quiz.length*100)+'%';
+ byId('quiz-q').textContent=quiz[qi].q;byId('choices').hidden=false;
+ byId('feedback').hidden=true;byId('quiz-next').hidden=true;
+}
+for(const b of document.querySelectorAll('[data-answer]'))b.addEventListener('click',()=>{
+ if(answered)return;answered=true;
+ const right=(b.dataset.answer==='true')===quiz[qi].answer;if(right)score++;
+ byId('quiz-meta').textContent='Soru '+(qi+1)+' / '+quiz.length+' · Puan: '+score;
+ byId('choices').hidden=true;byId('feedback').textContent=(right?'Doğru cevap! ':'Yanlış cevap. ')+quiz[qi].exp;
+ byId('feedback').hidden=false;byId('quiz-next').textContent=qi===quiz.length-1?'Sonucu Gör':'Sonraki Soru';byId('quiz-next').hidden=false;
+});
+byId('quiz-next').addEventListener('click',()=>{
+ if(qi===quiz.length){qi=0;score=0;loadQuestion();return}
+ qi++;
+ if(qi<quiz.length){loadQuestion();return}
+ byId('quiz-meta').textContent='Test tamamlandı';
+ byId('quiz-q').textContent=quiz.length+' sorudan '+score+' doğru cevap!';
+ byId('feedback').textContent=score===quiz.length?'Rütben: Usta Kaşif Baykuş':score>=3?'Rütben: Gece Kaşifi':'Rütben: Meraklı Yavru';
+ byId('quiz-next').textContent='Tekrar Oyna';
+});
+showFact();loadQuestion();
+document.documentElement.classList.remove('loading');
+})();
+</script>
+<script>
+
+// Herkese açık video listesi. Yeni videolar bu listeye eklenebilir.
+// Sunucu ile açıldığında API listesi otomatik olarak kullanılır.
+const featuredVideos=[
+ {id:'l0B0043272s',title:'Bir domuz yüzünden çıkan savaş⚔️',description:'',thumbnail:'https://i.ytimg.com/vi/l0B0043272s/hqdefault.jpg'}
+];
+const videoStatus=document.getElementById('video-status');
+const videoGrid=document.getElementById('video-grid');
+const videoRetry=document.getElementById('video-retry');
+let videoLoading=false,previousVideos='';
+function renderVideos(videos){
+ const signature=JSON.stringify(videos);
+ if(signature===previousVideos)return;
+ previousVideos=signature;
+ const fragment=document.createDocumentFragment();
+ for(const video of videos){
+  if(!/^[A-Za-z0-9_-]{11}$/.test(video.id))continue;
+  const card=document.createElement('article');card.className='video-card';
+  const play=document.createElement('button');play.type='button';play.className='video-play';
+  play.setAttribute('aria-label',video.title+' videosunu oynat');
+  const img=document.createElement('img');img.src=video.thumbnail||'https://i.ytimg.com/vi/'+video.id+'/hqdefault.jpg';
+  img.alt='';img.loading='lazy';img.decoding='async';play.appendChild(img);
+  const icon=document.createElement('span');icon.className='play-icon';icon.textContent='▶';play.appendChild(icon);
+  play.addEventListener('click',()=>{
+   const frame=document.createElement('iframe');
+   frame.src='https://www.youtube-nocookie.com/embed/'+video.id+'?autoplay=1';
+   frame.title=video.title;frame.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';
+   frame.allowFullscreen=true;frame.className='video-frame';play.replaceWith(frame);
+  });
+  card.appendChild(play);
+  const info=document.createElement('div');info.className='video-info';
+  const title=document.createElement('h3');title.textContent=video.title;info.appendChild(title);
+  if(video.description&&video.description.trim()){
+   const desc=document.createElement('p');desc.textContent=video.description.trim();info.appendChild(desc);
+  }
+  const actions=document.createElement('div');actions.className='video-actions';
+  const like=document.createElement('a');like.className='btn';like.textContent='YouTube’da beğen ↗';
+  like.href='https://www.youtube.com/watch?v='+video.id;like.target='_blank';like.rel='noopener noreferrer';
+  const sub=document.createElement('a');sub.className='btn';sub.textContent='Abone Ol ↗';
+  sub.href='https://www.youtube.com/@BenKaşifBaykuş?sub_confirmation=1';sub.target='_blank';sub.rel='noopener noreferrer';
+  actions.append(like,sub);info.appendChild(actions);card.appendChild(info);fragment.appendChild(card);
+ }
+ videoGrid.replaceChildren(fragment);
+}
+async function loadVideos(){
+ if(videoLoading||document.hidden)return;
+ if(location.protocol==='file:'){videoStatus.textContent='';videoRetry.hidden=true;return}
+ videoLoading=true;
+ try{
+  const response=await fetch('/api/videos',{cache:'no-store'});
+  if(!response.ok)throw Error('Liste yenilenemedi');
+  const result=await response.json();
+  if(!Array.isArray(result.videos))throw Error('Liste yenilenemedi');
+  renderVideos(result.videos);videoStatus.textContent=result.videos.length?'':'Henüz herkese açık video yok.';
+  videoRetry.hidden=true;
+ }catch{
+  videoStatus.textContent='Otomatik liste yenilenemedi. Gösterilen kayıtlar kullanılabilir.';
+  videoRetry.hidden=false;
+ }finally{videoLoading=false}
+}
+renderVideos(featuredVideos);videoStatus.textContent='';
+videoRetry.addEventListener('click',loadVideos);
+loadVideos();
+setInterval(()=>{if(!document.hidden)loadVideos()},300000);
+</script>
+</body>
+</html>
