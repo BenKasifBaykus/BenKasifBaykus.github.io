@@ -9,22 +9,129 @@
 *,*::before,*::after{box-sizing:border-box}
 :root{
   color-scheme:dark;
-  --bg:#090f1d;
-  --surface:#111a2e;
-  --surface-2:#17233c;
-  --border:rgba(148,163,184,.16);
-  --border-strong:rgba(148,163,184,.28);
+  --bg:#070c18;
+  --bg-pattern:
+    radial-gradient(60% 42% at 12% 0%,rgba(45,212,191,.15),transparent 68%),
+    radial-gradient(50% 38% at 92% 8%,rgba(251,191,36,.11),transparent 68%),
+    radial-gradient(1.5px 1.5px at 28px 34px,rgba(255,255,255,.22) 50%,transparent 100%),
+    radial-gradient(1px 1px at 92px 84px,rgba(45,212,191,.28) 50%,transparent 100%);
+  --bg-size:auto,auto,160px 140px,160px 140px;
+  --header-bg:rgba(7,12,24,.94);
+  --surface:#10192d;
+  --surface-2:#172440;
+  --hero-bg:radial-gradient(65% 85% at 88% 18%,rgba(45,212,191,.2),transparent 65%),linear-gradient(145deg,#13203b 0%,#0b1324 100%);
+  --border:rgba(148,163,184,.18);
+  --border-strong:rgba(148,163,184,.32);
   --text:#f8fafc;
   --muted:#94a3b8;
   --gold:#fbbf24;
-  --gold-dim:rgba(251,191,36,.14);
+  --gold-dim:rgba(251,191,36,.16);
   --mint:#2dd4bf;
-  --mint-dim:rgba(45,212,191,.13);
+  --mint-dim:rgba(45,212,191,.15);
+  --title-grad:linear-gradient(95deg,#fef08a 0%,#fbbf24 52%,#f59e0b 100%);
   --yt:#e11d48;
   --yt-hover:#f43f5e;
   --danger:#fb7185;
-  --radius:20px;
+  --radius:22px;
+  --btn-radius:12px;
+  --card-shadow:0 10px 26px rgba(2,6,23,.4),inset 0 1px 0 rgba(255,255,255,.07);
 }
+
+/* 🌊 DERİN DENİZ TEMASI */
+html[data-theme="ocean"]{
+  --bg:#031320;
+  --bg-pattern:
+    radial-gradient(75% 45% at 50% -5%,rgba(34,211,238,.22),transparent 68%),
+    radial-gradient(50% 45% at 92% 45%,rgba(14,165,233,.16),transparent 65%),
+    radial-gradient(3px 3px at 30px 40px,rgba(125,211,252,.22) 55%,transparent 100%),
+    radial-gradient(2px 2px at 110px 90px,rgba(52,211,153,.22) 55%,transparent 100%);
+  --bg-size:auto,auto,180px 150px,180px 150px;
+  --header-bg:rgba(3,19,32,.95);
+  --surface:#072236;
+  --surface-2:#0b304a;
+  --hero-bg:radial-gradient(70% 85% at 86% 18%,rgba(34,211,238,.28),transparent 62%),linear-gradient(150deg,#0a3652 0%,#051b2c 100%);
+  --border:rgba(56,189,248,.22);
+  --border-strong:rgba(56,189,248,.4);
+  --text:#f0f9ff;
+  --muted:#8ecae6;
+  --gold:#38bdf8;
+  --gold-dim:rgba(56,189,248,.18);
+  --mint:#2dd4bf;
+  --mint-dim:rgba(45,212,191,.18);
+  --title-grad:linear-gradient(95deg,#bae6fd 0%,#38bdf8 50%,#2dd4bf 100%);
+  --radius:26px;
+  --btn-radius:999px;
+  --card-shadow:0 12px 30px rgba(2,18,34,.55),inset 0 1px 0 rgba(125,211,252,.18);
+}
+
+/* 🟥 ROBLOX TEMASI */
+html[data-theme="roblox"]{
+  --bg:#111318;
+  --bg-pattern:
+    radial-gradient(55% 40% at 85% 0%,rgba(0,162,255,.16),transparent 65%),
+    radial-gradient(45% 35% at 10% 10%,rgba(255,59,92,.13),transparent 65%),
+    radial-gradient(circle at 14px 14px,rgba(255,255,255,.055) 3px,transparent 3.5px);
+  --bg-size:auto,auto,28px 28px;
+  --header-bg:rgba(17,19,24,.96);
+  --surface:#1a1e26;
+  --surface-2:#232934;
+  --hero-bg:radial-gradient(65% 85% at 88% 22%,rgba(0,162,255,.22),transparent 62%),linear-gradient(145deg,#212733 0%,#151820 100%);
+  --border:rgba(255,255,255,.12);
+  --border-strong:rgba(0,162,255,.42);
+  --text:#ffffff;
+  --muted:#a6b0c3;
+  --gold:#00a2ff;
+  --gold-dim:rgba(0,162,255,.18);
+  --mint:#00e676;
+  --mint-dim:rgba(0,230,118,.16);
+  --title-grad:linear-gradient(95deg,#ffffff 0%,#60c5ff 55%,#00a2ff 100%);
+  --radius:14px;
+  --btn-radius:10px;
+  --card-shadow:0 8px 22px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.08);
+}
+html[data-theme="roblox"] .btn{border-bottom-width:3px}
+html[data-theme="roblox"] .btn-primary{color:#fff;background:#00a2ff;border-color:#00a2ff;border-bottom-color:#006db3}
+html[data-theme="roblox"] .btn-primary:hover{background:#1cb0ff;border-color:#1cb0ff;border-bottom-color:#007acc}
+html[data-theme="roblox"] .btn-yt{border-bottom-color:#9f1239}
+
+/* 🟩 MINECRAFT TEMASI */
+html[data-theme="minecraft"]{
+  --bg:#111610;
+  --bg-pattern:
+    linear-gradient(rgba(82,196,26,.045) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(82,196,26,.045) 1px,transparent 1px),
+    radial-gradient(60% 40% at 15% 0%,rgba(74,222,128,.16),transparent 65%),
+    radial-gradient(50% 35% at 88% 12%,rgba(56,232,255,.11),transparent 65%);
+  --bg-size:24px 24px,24px 24px,auto,auto;
+  --header-bg:rgba(17,22,16,.96);
+  --surface:#1b2319;
+  --surface-2:#253022;
+  --hero-bg:radial-gradient(65% 85% at 88% 20%,rgba(74,222,128,.22),transparent 62%),linear-gradient(155deg,#22301e 0%,#151c13 100%);
+  --border:rgba(134,239,172,.2);
+  --border-strong:rgba(74,222,128,.45);
+  --text:#f3f9f1;
+  --muted:#9db598;
+  --gold:#4ade80;
+  --gold-dim:rgba(74,222,128,.18);
+  --mint:#38e8ff;
+  --mint-dim:rgba(56,232,255,.16);
+  --title-grad:linear-gradient(95deg,#bbf7d0 0%,#4ade80 55%,#22c55e 100%);
+  --radius:6px;
+  --btn-radius:4px;
+  --card-shadow:0 8px 0 rgba(0,0,0,.35),inset 0 2px 0 rgba(255,255,255,.12),inset 0 -3px 0 rgba(0,0,0,.4);
+}
+html[data-theme="minecraft"] .btn{
+  box-shadow:inset 0 2px 0 rgba(255,255,255,.18),inset 0 -3px 0 rgba(0,0,0,.38);
+}
+html[data-theme="minecraft"] .btn-primary{color:#0b1a09;background:#4ade80;border-color:#86efac}
+html[data-theme="minecraft"] .btn-primary:hover{background:#6ee799;border-color:#bbf7d0}
+html[data-theme="minecraft"] .hero,
+html[data-theme="minecraft"] .card,
+html[data-theme="minecraft"] .panel,
+html[data-theme="minecraft"] .video-card{
+  border-width:2px;
+}
+
 html{scroll-behavior:smooth}
 body{
   margin:0;
@@ -33,11 +140,10 @@ body{
   font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   line-height:1.55;
   background-color:var(--bg);
-  background-image:
-    radial-gradient(60% 38% at 12% 0%,rgba(45,212,191,.12),transparent 70%),
-    radial-gradient(50% 35% at 92% 10%,rgba(251,191,36,.09),transparent 70%);
-  background-repeat:no-repeat;
+  background-image:var(--bg-pattern);
+  background-size:var(--bg-size);
   padding-bottom:84px;
+  transition:background-color .25s ease,color .2s ease;
 }
 a{color:inherit;text-decoration:none}
 button{font:inherit;cursor:pointer;color:inherit}
@@ -59,7 +165,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{
 /* Header */
 header{
   position:sticky;top:0;z-index:20;
-  background:rgba(9,15,29,.95);
+  background:var(--header-bg);
   border-bottom:1px solid var(--border);
 }
 .bar{
@@ -83,7 +189,7 @@ nav a:hover{color:var(--text);background:rgba(255,255,255,.05)}
 /* Buttons */
 .btn{
   display:inline-flex;align-items:center;justify-content:center;gap:8px;
-  padding:10px 18px;border-radius:12px;
+  padding:10px 18px;border-radius:var(--btn-radius);
   border:1px solid var(--border-strong);
   background:var(--surface-2);color:var(--text);
   font-size:14px;font-weight:700;
@@ -110,12 +216,10 @@ nav a:hover{color:var(--text);background:rgba(255,255,255,.05)}
   margin:28px 0 44px;
   display:grid;grid-template-columns:1.35fr .85fr;align-items:center;gap:28px;
   padding:clamp(24px,4.5vw,52px);
-  border-radius:26px;
+  border-radius:calc(var(--radius) + 4px);
   border:1px solid var(--border-strong);
-  background:
-    radial-gradient(65% 80% at 88% 20%,rgba(45,212,191,.16),transparent 65%),
-    linear-gradient(145deg,#131e36 0%,#0d1527 100%);
-  box-shadow:0 12px 32px rgba(2,6,23,.45);
+  background:var(--hero-bg);
+  box-shadow:var(--card-shadow);
 }
 .eyebrow{
   display:inline-flex;align-items:center;gap:6px;
@@ -129,7 +233,7 @@ h1{
   line-height:1.04;letter-spacing:-.045em;margin-bottom:14px;
 }
 .hero h1 span{
-  background:linear-gradient(95deg,#fde68a 0%,#fbbf24 55%,#f59e0b 100%);
+  background:var(--title-grad);
   -webkit-background-clip:text;background-clip:text;color:transparent;
 }
 .hero-lead{
@@ -212,8 +316,9 @@ section:not(.hero){margin-bottom:52px}
 }
 .video-card{
   display:flex;flex-direction:column;overflow:hidden;
-  border-radius:18px;border:1px solid var(--border);
+  border-radius:var(--radius);border:1px solid var(--border);
   background:var(--surface);
+  box-shadow:var(--card-shadow);
   transition:transform .18s ease,border-color .18s ease;
 }
 .video-card:hover{
@@ -283,6 +388,7 @@ section:not(.hero){margin-bottom:52px}
   background:var(--surface);
   border:1px solid var(--border);
   border-radius:var(--radius);
+  box-shadow:var(--card-shadow);
 }
 .card{
   display:flex;align-items:center;gap:14px;padding:16px;min-width:0;
@@ -381,8 +487,39 @@ a.card:hover{transform:translateY(-2px);border-color:rgba(45,212,191,.5)}
   background:radial-gradient(circle at 50% 40%,rgba(225,29,72,.22),#0d1527 72%);
 }
 .launch-thumb-wrap.no-thumb img{display:none}
-.launch-fallback{
-  margin-top:14px;display:inline-flex;
+.launch-actions{
+  display:flex;flex-wrap:wrap;justify-content:center;gap:10px;
+  margin-top:18px;
+  opacity:0;transform:translateY(8px);pointer-events:none;
+  transition:opacity .24s ease,transform .24s ease;
+}
+#yt-launch.ready .launch-actions{
+  opacity:1;transform:translateY(0);pointer-events:auto;
+}
+
+/* Theme Picker in Settings */
+.theme-grid{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;
+  margin-top:8px;
+}
+.theme-opt{
+  display:flex;flex-direction:column;align-items:flex-start;gap:6px;
+  padding:11px 12px;border-radius:14px;
+  background:#090f1d;border:2px solid var(--border);
+  text-align:left;cursor:pointer;
+  transition:transform .16s ease,border-color .16s ease,background-color .16s ease;
+}
+.theme-opt:hover{transform:translateY(-2px);border-color:var(--border-strong)}
+.theme-opt[aria-pressed="true"]{
+  border-color:var(--gold);
+  background:var(--surface-2);
+}
+.theme-opt-head{
+  display:flex;align-items:center;gap:7px;font-size:13.5px;font-weight:700;
+}
+.theme-swatches{display:flex;gap:5px}
+.theme-swatches i{
+  display:block;width:16px;height:6px;border-radius:99px;
 }
 .launch-thumb-wrap img{
   display:block;width:100%;aspect-ratio:16/9;object-fit:cover;
@@ -848,10 +985,13 @@ footer{
         <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
       </div>
     </div>
-    <div class="launch-label" id="launch-label">Yeni sekmede açılıyor…</div>
+    <div class="launch-label" id="launch-label">Bağlantı hazırlanıyor…</div>
     <div class="launch-title" id="launch-title"></div>
     <div class="launch-bar"><div class="launch-bar-fill"></div></div>
-    <a class="btn btn-primary launch-fallback" id="launch-fallback" target="_blank" rel="noopener noreferrer" hidden>Yeni sekmede aç ↗</a>
+    <div class="launch-actions">
+      <a class="btn btn-primary" id="launch-open" target="_blank" rel="noopener noreferrer">Yeni sekmede aç ↗</a>
+      <button class="btn btn-ghost" id="launch-cancel" type="button">Kapat</button>
+    </div>
   </div>
 </div>
 
@@ -867,6 +1007,27 @@ footer{
   <div class="settings-head">
     <h2 id="settings-title">Ayarlar</h2>
     <button class="btn btn-ghost" id="close-settings" type="button">Kapat</button>
+  </div>
+  <div class="setting-field">
+    <label>Site Teması</label>
+    <div class="theme-grid" id="theme-grid" role="group" aria-label="Tema seçimi">
+      <button type="button" class="theme-opt" data-theme-pick="space" aria-pressed="true">
+        <span class="theme-opt-head">🦉 Uzay Kaşifi</span>
+        <span class="theme-swatches"><i style="background:#070c18"></i><i style="background:#fbbf24"></i><i style="background:#2dd4bf"></i></span>
+      </button>
+      <button type="button" class="theme-opt" data-theme-pick="ocean" aria-pressed="false">
+        <span class="theme-opt-head">🌊 Derin Deniz</span>
+        <span class="theme-swatches"><i style="background:#031320"></i><i style="background:#38bdf8"></i><i style="background:#2dd4bf"></i></span>
+      </button>
+      <button type="button" class="theme-opt" data-theme-pick="roblox" aria-pressed="false">
+        <span class="theme-opt-head">🟥 Roblox</span>
+        <span class="theme-swatches"><i style="background:#111318"></i><i style="background:#00a2ff"></i><i style="background:#00e676"></i></span>
+      </button>
+      <button type="button" class="theme-opt" data-theme-pick="minecraft" aria-pressed="false">
+        <span class="theme-opt-head">🟩 Minecraft</span>
+        <span class="theme-swatches"><i style="background:#111610"></i><i style="background:#4ade80"></i><i style="background:#38e8ff"></i></span>
+      </button>
+    </div>
   </div>
   <div class="setting-row">
     <label for="motion">Geçiş ve baykuş animasyonları</label>
@@ -926,12 +1087,12 @@ footer{
   const launchImg = document.getElementById('launch-img');
   const launchLabel = document.getElementById('launch-label');
   const launchTitle = document.getElementById('launch-title');
-  const launchFallback = document.getElementById('launch-fallback');
+  const launchOpen = document.getElementById('launch-open');
+  const launchCancel = document.getElementById('launch-cancel');
 
   let isLoadingVideos = false;
   let lastRenderSig = '';
   let launchTimer = null;
-  let closeTimer = null;
 
   function readLS(key, fallback){
     try{ const v = localStorage.getItem(key); return v === null ? fallback : JSON.parse(v); }
@@ -960,26 +1121,18 @@ footer{
 
   function hideLaunchOverlay(){
     if(launchTimer) clearTimeout(launchTimer);
-    if(closeTimer) clearTimeout(closeTimer);
-    ytLaunch.classList.remove('active');
+    ytLaunch.classList.remove('active', 'ready');
     ytLaunch.setAttribute('aria-hidden', 'true');
-    launchFallback.hidden = true;
   }
 
-  function launchExternalAnimated({ url, title, thumbnail = '', label = 'Yeni sekmede açılıyor…' }){
+  function launchExternalAnimated({ url, title, thumbnail = '', label = 'Bağlantı hazırlanıyor…' }){
     const reduceMotion = document.documentElement.classList.contains('motion-off')
       || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    if(reduceMotion){
-      window.open(url, '_blank', 'noopener,noreferrer');
-      return;
-    }
-
     hideLaunchOverlay();
-    launchLabel.textContent = label;
+    launchLabel.textContent = reduceMotion ? 'Hazır! Yeni sekmede açabilirsin' : label;
     launchTitle.textContent = title || url;
-    launchFallback.href = url;
-    launchFallback.hidden = true;
+    launchOpen.href = url;
 
     if(thumbnail){
       launchThumbWrap.classList.remove('no-thumb');
@@ -1000,15 +1153,17 @@ footer{
     ytLaunch.classList.add('active');
     ytLaunch.setAttribute('aria-hidden', 'false');
 
+    if(reduceMotion){
+      ytLaunch.classList.add('ready');
+      launchOpen.focus();
+      return;
+    }
+
     launchTimer = setTimeout(() => {
-      const opened = window.open(url, '_blank', 'noopener,noreferrer');
-      if(opened){
-        closeTimer = setTimeout(hideLaunchOverlay, 250);
-      }else{
-        launchLabel.textContent = 'Tarayıcı yeni sekmeyi engelledi';
-        launchFallback.hidden = false;
-      }
-    }, 680);
+      launchLabel.textContent = 'Hazır! Yeni sekmede açabilirsin';
+      ytLaunch.classList.add('ready');
+      launchOpen.focus();
+    }, 660);
   }
 
   function launchToYouTube(video){
@@ -1016,21 +1171,25 @@ footer{
       url: getVideoUrl(video),
       title: video.title,
       thumbnail: video.thumbnail || ('https://i.ytimg.com/vi/' + video.id + '/hqdefault.jpg'),
-      label: 'YouTube yeni sekmede açılıyor…'
+      label: 'YouTube bağlantısı hazırlanıyor…'
     });
   }
 
-  launchFallback.addEventListener('click', () => {
-    setTimeout(hideLaunchOverlay, 150);
+  launchOpen.addEventListener('click', () => {
+    setTimeout(hideLaunchOverlay, 140);
   });
+  launchCancel.addEventListener('click', hideLaunchOverlay);
   ytLaunch.addEventListener('click', e => {
     if(e.target === ytLaunch) hideLaunchOverlay();
+  });
+  document.addEventListener('keydown', e => {
+    if(e.key === 'Escape' && ytLaunch.classList.contains('active')) hideLaunchOverlay();
   });
 
   // Tüm yeni sekme (target="_blank") dış linklerine animasyonlu geçiş bağla
   document.addEventListener('click', e => {
     const link = e.target.closest('a[href]');
-    if(!link || link.id === 'launch-fallback') return;
+    if(!link || link.id === 'launch-open') return;
     if(e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
 
     const href = link.getAttribute('href') || '';
@@ -1436,22 +1595,45 @@ footer{
   });
 
   /* =========================================================
-     4) AYARLAR
+     4) AYARLAR & TEMA SİSTEMİ
      ========================================================= */
-  const defaults = { motion: true, font: 'normal' };
+  const THEME_COLORS = { space:'#070c18', ocean:'#031320', roblox:'#111318', minecraft:'#111610' };
+  const defaults = { motion: true, font: 'normal', theme: 'space' };
   let prefs = { ...defaults, ...readLS('kasif-prefs', {}) };
   const dialog = byId('settings-dialog');
+  const themeGrid = byId('theme-grid');
+  const themeMeta = document.querySelector('meta[name="theme-color"]');
+
+  function syncThemeButtons(activeTheme){
+    for(const btn of themeGrid.querySelectorAll('[data-theme-pick]')){
+      btn.setAttribute('aria-pressed', String(btn.dataset.themePick === activeTheme));
+    }
+  }
 
   function applyPrefs(){
+    const theme = THEME_COLORS[prefs.theme] ? prefs.theme : 'space';
+    document.documentElement.dataset.theme = theme;
+    if(themeMeta) themeMeta.setAttribute('content', THEME_COLORS[theme]);
     document.documentElement.classList.toggle('motion-off', !prefs.motion);
     document.documentElement.classList.toggle('font-large', prefs.font === 'large');
+    syncThemeButtons(theme);
   }
   applyPrefs();
+
+  for(const btn of themeGrid.querySelectorAll('[data-theme-pick]')){
+    btn.addEventListener('click', () => {
+      prefs.theme = btn.dataset.themePick;
+      saveLS('kasif-prefs', prefs);
+      applyPrefs();
+      byId('settings-status').textContent = btn.querySelector('.theme-opt-head').textContent + ' teması uygulandı!';
+    });
+  }
 
   function fillSettings(){
     byId('motion').checked = !!prefs.motion;
     byId('font-size').value = prefs.font;
     byId('channel-id-input').value = readLS('kasif-channel-id', DEFAULT_CHANNEL_ID) || '';
+    syncThemeButtons(prefs.theme || 'space');
   }
 
   byId('open-settings').addEventListener('click', () => {
@@ -1461,7 +1643,7 @@ footer{
   });
   byId('close-settings').addEventListener('click', () => dialog.close());
   byId('save-settings').addEventListener('click', () => {
-    prefs = { motion: byId('motion').checked, font: byId('font-size').value };
+    prefs = { ...prefs, motion: byId('motion').checked, font: byId('font-size').value };
     saveLS('kasif-prefs', prefs);
     applyPrefs();
 
@@ -1479,7 +1661,7 @@ footer{
     saveLS('kasif-channel-id', DEFAULT_CHANNEL_ID);
     applyPrefs();
     fillSettings();
-    byId('settings-status').textContent = 'Varsayılan ayarlar uygulandı.';
+    byId('settings-status').textContent = 'Varsayılan ayarlar ve tema uygulandı.';
   });
 })();
 </script>
