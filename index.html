@@ -171,6 +171,37 @@ footer{padding:28px 90px 20px;color:var(--muted)}
 #watch-dialog:fullscreen #watch-frame{flex:1;min-height:0;aspect-ratio:auto}
 #watch-dialog:fullscreen .watch-head{margin-bottom:8px}
 </style>
+<style>
+/* Hareketli öğeler yalnızca baykuşla sınırlı tutulur. */
+body::before,body::after{animation:none!important;will-change:auto!important;transform:none!important}
+body::before{inset:0;background:radial-gradient(ellipse at 12% 15%,#1e85782b,transparent 42%),radial-gradient(ellipse at 88% 40%,#7844ac25,transparent 40%)}
+body::after{opacity:.24}
+header{backdrop-filter:none;background:#0c1428}
+.hero{box-shadow:0 8px 24px #05081640;min-width:0}
+.hero::before{display:none;animation:none}
+.brand svg,.mascot svg{filter:none}
+.owl-stage{min-width:0;max-width:320px;width:100%;justify-self:center;display:flex;flex-direction:column;align-items:center;gap:12px}
+.owl-bubble{position:relative;width:100%;max-width:290px;padding:11px 15px;background:#253650;border:1px solid #52647b;border-radius:16px;text-align:center;font-size:15px;line-height:1.4;color:#f6f7ff}
+.owl-bubble::after{content:"";position:absolute;bottom:-7px;left:calc(50% - 7px);width:12px;height:12px;transform:rotate(45deg);background:#253650;border-right:1px solid #52647b;border-bottom:1px solid #52647b}
+.owl-stage .mascot{width:min(100%,240px);max-width:240px;aspect-ratio:1;overflow:hidden;display:grid;place-items:center;contain:paint;isolation:isolate}
+.owl-stage .mascot::before,.owl-stage .mascot::after{display:none}
+.owl-stage .mascot svg{display:block;width:85%;height:auto;max-height:90%;animation:none;transform-origin:50% 55%}
+.owl-stage.talking .mascot svg{animation:owl-talk .48s ease-in-out infinite alternate}
+.owl-stage.greeting .mascot svg{animation:owl-greet .8s ease-in-out 1}
+@keyframes owl-talk{from{transform:rotate(-2deg) translateY(0)}to{transform:rotate(2deg) translateY(-3px)}}
+@keyframes owl-greet{0%,100%{transform:rotate(0)}25%{transform:rotate(-7deg)}65%{transform:rotate(5deg)}}
+.owl-talk{font-size:14px;padding:8px 13px}
+.card,.panel,.video-card{box-shadow:0 4px 12px #050b1b25}
+.card:not(.off):hover,.video-card:hover{box-shadow:0 5px 14px #050b1b40}
+.motion-off .owl-stage .mascot svg{animation:none!important}
+@media(max-width:650px){
+ .owl-stage{grid-row:1;max-width:250px;gap:8px}
+ .owl-stage .mascot{width:min(100%,145px);max-width:145px}
+ .owl-bubble{font-size:13px;padding:8px 12px}
+ .hero{gap:18px}
+}
+@media(prefers-reduced-motion:reduce){.owl-stage .mascot svg{animation:none!important}}
+</style>
 </head>
 <body>
 <div id="loader" role="status"><div><div class="spinner"></div>Keşif dünyası yükleniyor…</div></div>
@@ -210,7 +241,9 @@ footer{padding:28px 90px 20px;color:var(--muted)}
 <div><p class="eyebrow brand-yellow">@BenKaşifBaykuş</p><h1><span>Kaşif Baykuş</span></h1>
 <p>Dünyanın ilginç bilgilerini, şaşırtıcı gerçeklerini ve gizemlerini birlikte keşfedelim.</p>
 <div class="actions"><a class="btn primary" href="#kesif">Keşfe Başla</a><a class="btn" href="#test">Kaşif Testi</a></div></div>
-<div class="mascot" aria-hidden="true"><svg viewBox="0 0 200 200" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+<div class="owl-stage">
+<div class="owl-bubble" id="owl-bubble" aria-live="polite">Merhaba! Bugün birlikte neler keşfedeceğiz?</div>
+<div class="mascot" aria-hidden="true"><svg viewBox="-8 -8 216 220" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
                     <circle cx="100" cy="100" r="96" fill="#131c31" stroke="#facc15" stroke-width="4"/>
                     <circle cx="100" cy="100" r="76" fill="none" stroke="#1e293b" stroke-width="2"/>
                     <ellipse cx="100" cy="164" rx="44" ry="40" fill="#c6803d" stroke="#1e293b" stroke-width="3.5"/>
@@ -236,6 +269,8 @@ footer{padding:28px 90px 20px;color:var(--muted)}
                         <path d="M11 13 A9 9 0 0 1 22 9" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/>
                     </g>
                 </svg></div>
+<button class="btn owl-talk" id="owl-talk" type="button" aria-label="Baykuşu sesli konuştur">🔊 Baykuşu konuştur</button>
+</div>
 </section>
 <section id="videolar"><p class="eyebrow">YouTube Kanalı</p><h2>Videolarım</h2>
 <p class="video-status" id="video-status" role="status">Videolar yükleniyor…</p>
@@ -464,6 +499,7 @@ function renderVideos(videos){
 }
 async function loadVideos(){
  if(videoLoading||document.hidden)return;
+ if(location.hostname.endsWith('.github.io')){videoStatus.textContent='Otomatik liste için video sunucusu gerekir. Son kayıtlı video gösteriliyor.';videoRetry.hidden=true;return}
  videoLoading=true;videoRetry.hidden=true;
  try{
   if(location.protocol==='file:')throw Error('Sunucu gerekli');
@@ -513,5 +549,29 @@ loadVideos();setInterval(()=>{if(!document.hidden)loadVideos()},300000);
 })();
 </script>
 
+<script>
+(function(){
+ const stage=document.querySelector('.owl-stage'),bubble=document.getElementById('owl-bubble'),button=document.getElementById('owl-talk');
+ const lines=['Merhaba! Bugün birlikte neler keşfedeceğiz?','Bir bilgi seç, şaşırtıcı gerçekleri keşfedelim!','Kaşif Testi’nde kaç doğru yapacağını merak ediyorum!','Yeni videoları keşfetmeye hazır mısın?','Merak etmek, keşfin ilk adımıdır!'];
+ let index=0,active=0;
+ const reduce=()=>document.documentElement.classList.contains('motion-off')||window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ function reset(){stage.classList.remove('talking','greeting')}
+ button.addEventListener('click',()=>{
+  const text=lines[index++%lines.length];bubble.textContent=text;active++;const turn=active;
+  reset();if(!reduce())stage.classList.add('greeting');
+  if('speechSynthesis' in window&&'SpeechSynthesisUtterance' in window){
+   window.speechSynthesis.cancel();
+   const utterance=new SpeechSynthesisUtterance(text);utterance.lang='tr-TR';utterance.rate=1;utterance.pitch=1.1;
+   const voice=window.speechSynthesis.getVoices().find(v=>v.lang.toLowerCase().startsWith('tr'));if(voice)utterance.voice=voice;
+   utterance.onstart=()=>{if(turn===active&&!reduce()){reset();stage.classList.add('talking')}};
+   utterance.onend=utterance.onerror=()=>{if(turn===active)reset()};
+   window.speechSynthesis.speak(utterance);
+  }else{bubble.textContent=text+' (Ses bu tarayıcıda kullanılamıyor.)'}
+ });
+ document.addEventListener('visibilitychange',()=>{
+  if(document.hidden){active++;reset();if('speechSynthesis' in window)window.speechSynthesis.cancel()}
+ });
+})();
+</script>
 </body>
 </html>
